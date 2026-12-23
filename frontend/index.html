@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldPulse — 科技与工程每日情报站</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
+</head>
+<body>
+  <!-- Sticky Frosted Editorial Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">WorldPulse</div>
+          <div class="brand-sub" id="sync-meta">AI · 编程 · 游戏 · 硬核科技</div>
+        </div>
+      </div>
+
+      <!-- Segmented Center Navigation -->
+      <nav class="seg-nav" role="tablist">
+        <button class="nav-tab active" data-view="briefing">今日简报</button>
+        <button class="nav-tab" data-view="stream">实时情报流 <span id="total-badge" class="nav-count">0</span></button>
+        <button class="nav-tab" data-view="feeds">订阅源</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-sync" class="btn btn-outline" title="拉取全部 20 个科技信源">
+          <span class="btn-ico">↻</span> 刷新信源
+        </button>
+        <button id="btn-gen-briefing" class="btn btn-primary">
+          <span>✦</span> 生成今日简报
+        </button>
+        <button id="btn-settings" class="btn btn-subtle" title="配置 AI 模型">
+          <span id="settings-dot" class="dot warn"></span>
+          <span id="settings-text">模型</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- View 1: Daily 3-Minute Briefing -->
+    <section id="view-briefing" class="view active">
+      <div class="briefing-layout">
+        <aside class="briefing-sidebar">
+          <div class="sidebar-label">历史简报</div>
+          <div id="briefing-list" class="briefing-list">
+            <div class="muted-empty">暂无归档</div>
+          </div>
+        </aside>
+
+        <div class="briefing-paper-wrap">
+          <div id="briefing-banner" class="status-banner hidden">
+            <div class="spinner"></div>
+            <span id="briefing-status-text">正在汇总最新科技情报...</span>
+          </div>
+
+          <div class="paper-card">
+            <div class="paper-header">
+              <div>
+                <div class="paper-kicker">DAILY TECH BRIEFING · 约 3 分钟阅读</div>
+                <h1 id="briefing-title" class="paper-title">今日科技脉搏简报</h1>
+                <div id="briefing-sub" class="paper-sub">点击右上角「✦ 生成今日简报」，自动汇总 AI、编程、游戏与硬核科技最重磅动态。</div>
+              </div>
+              <div class="paper-actions">
+                <button id="btn-copy-briefing" class="btn btn-outline btn-sm hidden">复制</button>
+                <button id="btn-export-briefing" class="btn btn-outline btn-sm hidden">导出 .md</button>
+              </div>
+            </div>
+
+            <article id="briefing-content" class="editorial-body">
+              <div class="welcome-card">
+                <h3>开启你的每日 3 分钟科技简报</h3>
+                <p>彻底告别信息焦虑，足不出户掌握 AI、编程架构、游戏开发与硬核硬件的一手变化。</p>
+                <div class="welcome-steps">
+                  <div class="step-pill"><strong>01</strong> 点「↻ 刷新信源」同步 20 个全球主流科技媒体</div>
+                  <div class="step-pill"><strong>02</strong> 点「✦ 生成今日简报」由 AI 自动翻译并提炼 Top 5</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Global Live Stream -->
+    <section id="view-stream" class="view">
+      <div class="stream-toolbar">
+        <div class="cat-pills">
+          <button class="cat-btn active" data-cat="all">全部</button>
+          <button class="cat-btn" data-cat="ai">🤖 AI 与大模型</button>
+          <button class="cat-btn" data-cat="coding">💻 编程与工程</button>
+          <button class="cat-btn" data-cat="gaming">🎮 游戏与引擎</button>
+          <button class="cat-btn" data-cat="tech">⚡ 硬核科技与硬件</button>
+          <button class="cat-btn" data-cat="bookmarked">★ 收藏</button>
+        </div>
+
+        <div class="stream-search">
+          <input id="search-input" type="text" placeholder="搜索关键词、模型名或媒体..." />
+          <button id="btn-translate" class="btn btn-primary btn-sm" title="后台提前生成中文标题、核心要点和精读全文，点开秒读">✦ 提前精编中文卡片</button>
+        </div>
+      </div>
+
+      <div id="articles-grid" class="articles-grid"></div>
+    </section>
+
+    <!-- View 3: Feeds Management -->
+    <section id="view-feeds" class="view">
+      <div class="surface-card feeds-add-card">
+        <div class="section-heading">添加自定义 RSS / Atom 订阅源</div>
+        <form id="add-feed-form" class="add-feed-form">
+          <input id="feed-name" type="text" placeholder="媒体或博客名称（如：Rust Blog）" required />
+          <input id="feed-url" type="url" placeholder="https://example.com/rss.xml" required />
+          <select id="feed-cat">
+            <option value="ai">🤖 AI 与大模型</option>
+            <option value="coding">💻 编程与工程</option>
+            <option value="gaming">🎮 游戏与引擎</option>
+            <option value="tech">⚡ 硬核科技与硬件</option>
+          </select>
+          <button type="submit" class="btn btn-primary">＋ 添加</button>
+        </form>
+      </div>
+
+      <div id="feeds-table" class="feeds-grid"></div>
+    </section>
+  </main>
+
+  <!-- AI Article Deep Analysis Modal -->
+  <div id="analysis-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+        <div class="modal-header">
+        <div>
+          <div id="analysis-source" class="modal-kicker">SOURCE</div>
+          <h3 id="analysis-title">中文精读版</h3>
+          <div id="analysis-orig-title" class="modal-orig-title"></div>
+        </div>
+        <button id="btn-close-analysis" class="icon-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="analysis-content" class="editorial-body compact"></div>
+        <div class="modal-footer">
+          <a id="analysis-origin-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">↗ 打开原文链接</a>
+          <button id="btn-close-analysis-2" class="btn btn-primary">完成阅读</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>AI 模型设置</h3>
+        <button id="btn-close-settings" class="icon-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="presets-row">
+          <span>快捷填充：</span>
+          <button type="button" class="preset-btn" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+          <button type="button" class="preset-btn" data-url="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+          <button type="button" class="preset-btn" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-plus">通义千问</button>
+          <button type="button" class="preset-btn" data-url="http://localhost:11434/v1" data-model="qwen2.5:7b">Ollama</button>
+        </div>
+        <form id="settings-form">
+          <div class="form-group">
+            <label>API Base URL（OpenAI 兼容接口）</label>
+            <input id="set-base-url" type="text" required />
+          </div>
+          <div class="form-group">
+            <label>API Key <span id="key-hint" class="hint-ok"></span></label>
+            <input id="set-api-key" type="password" placeholder="留空表示保持原有配置（若 OmniTutor 已配置会自动继承）" />
+          </div>
+          <div class="form-group">
+            <label>模型名称</label>
+            <input id="set-model" type="text" required />
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="btn-cancel-settings" class="btn btn-outline">取消</button>
+            <button type="submit" class="btn btn-primary">保存配置</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
