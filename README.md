@@ -1,19 +1,24 @@
-# 🌍 WorldPulse — 全球科技与工程每日情报站
+> **English** | [简体中文](README.zh-CN.md)
 
-> 足不出户，每天 3 分钟看清 **AI 与大模型 / 编程与工程 / 游戏与引擎 / 硬核科技与硬件** 领域的一手变化。
+# 🌍 WorldPulse
 
-## 核心特性
+> Local-first daily tech & engineering AI briefing hub — stay on top of **AI & LLMs, Software Engineering, Gaming & Engines, and Hardware/Tech** in 3 minutes a day.
 
-- **📡 20 个精选科技一手信源**：覆盖 OpenAI News、Hugging Face、MIT Tech Review、TechCrunch、Ars Technica、Hacker News、GitHub Blog、Cloudflare Blog、Lobsters、InfoQ、阮一峰、Eurogamer、PC Gamer、IGN、机核、The Verge、Tom's Hardware、IT之家、少数派、36氪，支持在网页自由增删和开关。
-- **🌐 自动适配本机代理**：Windows 下自动检测系统代理（Clash / v2rayN 等），海外一手 RSS 源一键并发拉取。
-- **✨ 每日「3 分钟科技脉搏简报」**：按来源均衡采样，AI 首席主编自动翻译并提炼今日 Top 5 与四大板块核心动态，支持历史归档、一键复制与 Markdown 导出。
-- **📖 两级纯中文秒读体验**：
-  - **外层卡片**：按主题后台 8 路并发预精编，直接展示精炼中文标题 + 核心要点；
-  - **内层精读**：自动抓取原文正文并提前生成 350~500 字中文精读版，点击卡片 **0 等待秒开**，底部附原文直达链接。
-- **☀️ 明亮极简阅读界面**：纸感浅色排版，支持按板块筛选、关键词检索、收藏沉淀到本地 SQLite。
-- **⚡ 极轻单进程**：纯 Python FastAPI + SQLite，无 Docker / PostgreSQL 重依赖，支持任意 OpenAI 兼容接口（DeepSeek / OpenAI / 通义千问 / Ollama）。
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-SSE%20Streaming-009688?style=flat-square&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Local--First-003B57?style=flat-square&logo=sqlite&logoColor=white)
 
-## 快速开始
+## Key Features
+
+- **20 Curated Primary Tech Feeds**: Covers OpenAI News, Hugging Face Blog, MIT Tech Review, TechCrunch, Ars Technica, Hacker News, GitHub Blog, Cloudflare Blog, Lobsters, InfoQ, Eurogamer, PC Gamer, IGN, The Verge, Tom's Hardware, IT之家, 少数派, 36氪, and more — toggle or add custom RSS/Atom feeds anytime in the UI.
+- **Automatic Windows System Proxy Bridge**: Automatically detects system HTTP/HTTPS proxy via `winreg` so overseas feeds sync reliably out of the box.
+- **Daily 3-Minute Streaming Briefing**: Per-source quota-balanced sampling prevents high-frequency wires from drowning out official lab releases; streams a structured Top-5 + 4-domain briefing over SSE with archive history and Markdown export.
+- **Two-Level Instant Chinese Reading**:
+  - **Outer Cards**: 8-way concurrent background pre-condensation (`asyncio.Semaphore(8)`) generates clean Chinese headlines and core takeaways per selected topic.
+  - **Inner Reader**: Fetches full article bodies ahead of time and caches 350–500-word structured Chinese digests in SQLite for **zero-wait click-to-read** with direct source links.
+- **Bright Editorial Light UI**: Clean paper-white layout with domain filters, live search, bookmarks, and OpenAI-compatible multi-provider support (DeepSeek / OpenAI / Qwen / Ollama).
+
+## Quick Start
 
 ```powershell
 python -m venv .venv
@@ -21,9 +26,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe run.py
 ```
 
-浏览器访问 [http://127.0.0.1:8095](http://127.0.0.1:8095)，点击右上角「模型」填入 API Key 即可使用。
+Open [http://127.0.0.1:8095](http://127.0.0.1:8095) and configure your LLM API key in Settings.
 
-## 运行测试
+## Run Tests
 
 ```powershell
 .\.venv\Scripts\pytest.exe -v
